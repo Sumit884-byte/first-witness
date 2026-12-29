@@ -30,6 +30,24 @@ At the end you get an **itemised ledger**: how many minutes each choice cost, an
 
 It ends with a printable emergency card: FAST, the two numbers to call, the sentence to say on the phone, what to do and what never to do, and blanks for the things you should fill in tonight rather than at 8:10 pm — which nearby hospital has a CT scanner, your address as you would read it aloud, the medicines in the house.
 
+## Screenshots
+
+**The scenario.** A decision, its cost, and the evidence behind it — shown the moment you choose.
+
+![The scenario mid-decision](screenshots/1-scenario.png)
+
+**The ledger.** Not a score: an account. Every minute attributed to a published delay factor, with the paper and DOI beside it.
+
+![The delay ledger](screenshots/2-ledger.png)
+
+**The evidence tab.** What is measured and what is modelled, stated side by side, followed by every factor and its published effect.
+
+![The evidence tab](screenshots/3-evidence.png)
+
+**The emergency card.** The takeaway, built to be printed and put where the phone is.
+
+![The printable emergency card](screenshots/4-emergency-card.png)
+
 ## What makes it different
 
 Every other approach to this problem teaches **recognition**. This one measures **delay**, which is the part that actually kills people, and attributes each minute to a factor with a published effect size. The design target is the gap the COM-B review names: capability, opportunity and motivation all fail at once in that room, and a trainer that only teaches capability leaves the other two untouched.
