@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Witness — a stroke recognition trainer for the people who are there</title>
+<meta name="description" content="A timed scenario that measures where the minutes go between a stroke starting at home and the patient reaching a hospital that can treat it. Every delay factor is cited.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1>First Witness</h1>
+      <p class="tagline">The treatment window does not start at the hospital door. It starts in your living room.</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-go="run" aria-selected="true">The night</button>
+    <button class="tab" role="tab" data-go="evidence" aria-selected="false">Evidence</button>
+    <button class="tab" role="tab" data-go="card" aria-selected="false">Emergency card</button>
+  </nav>
+</header>
+
+<div id="clockbar" class="clockbar">
+  <div class="clock-main">
+    <span id="clock-time" class="clock-time">8:10 pm</span>
+    <span id="clock-elapsed" class="clock-elapsed">onset</span>
+  </div>
+  <div class="clock-bar"><span id="clock-bar-fill" class="clock-bar-fill" data-state="gold"></span></div>
+  <span id="clock-window" class="clock-window" data-state="gold">inside the golden hour</span>
+</div>
+
+<main>
+
+  <!-- ============ RUN ============ -->
+  <section class="view" data-view="run">
+    <div id="intro" class="intro">
+      <p class="eyebrow">A scenario, timed</p>
+      <p id="opening" class="opening"></p>
+      <div class="intro-facts">
+        <div class="fact">
+          <p class="fact-num">56.9%</p>
+          <p class="fact-txt">of 683 stroke patients across 13 hospitals in West Bengal reached hospital more than 4.5 hours after symptoms began — past the window for clot-busting treatment.</p>
+          <p class="fact-src"><a href="https://doi.org/10.25259/ijmr_285_2026" target="_blank" rel="noopener">Indian J Med Res, 2026</a></p>
+        </div>
+        <div class="fact">
+          <p class="fact-num">11.01</p>
+          <p class="fact-txt">adjusted odds ratio for arriving late when the household did not know stroke has a golden hour. The strongest modifiable factor in that study.</p>
+          <p class="fact-src"><a href="https://doi.org/10.25259/ijmr_285_2026" target="_blank" rel="noopener">Indian J Med Res, 2026</a></p>
+        </div>
+        <div class="fact">
+          <p class="fact-num">0</p>
+          <p class="fact-txt">studies in a review of 48, covering ~257,000 people, that recruited actual first witnesses — the family members who decide what happens first.</p>
+          <p class="fact-src"><a href="https://doi.org/10.3390/healthcare14132000" target="_blank" rel="noopener">Healthcare, 2026</a></p>
+        </div>
+      </div>
+      <p class="intro-ask">Five decisions. A clock that only moves forward. At the end you get an itemised account of where your minutes went and which published delay factor each one belongs to.</p>
+      <button id="start" class="next big" type="button">Begin — it is 8:10 pm →</button>
+      <p class="disclaim">Educational simulation. It cannot diagnose anyone and must never delay a real call. In India, dial <strong>108</strong> for an ambulance or <strong>112</strong> for any emergency.</p>
+    </div>
+
+    <div id="stage" class="stage" hidden></div>
+  </section>
+
+  <!-- ============ EVIDENCE ============ -->
+  <section class="view" data-view="evidence" id="view-evidence" hidden></section>
+
+  <!-- ============ CARD ============ -->
+  <section class="view" data-view="card" hidden>
+    <div class="card-intro">
+      <h2>The card</h2>
+      <p>Print this and put it where the phone is. It is written for the person who will be standing in the room, not for a clinician.</p>
+      <button id="print-card" class="next" type="button">Print or save as PDF</button>
+    </div>
+
+    <article class="e-card">
+      <header class="e-head">
+        <h3>If someone's face, arm or speech changes suddenly</h3>
+        <p class="e-sub">Note the time. Then call. Nothing else first.</p>
+      </header>
+
+      <section class="e-fast">
+        <div class="e-row"><span class="e-k">F</span><div><strong>Face</strong><p>Ask them to smile. Does one side droop?</p></div></div>
+        <div class="e-row"><span class="e-k">A</span><div><strong>Arm</strong><p>Ask them to raise both arms. Does one drift down?</p></div></div>
+        <div class="e-row"><span class="e-k">S</span><div><strong>Speech</strong><p>Ask them to repeat one sentence. Is it slurred or wrong?</p></div></div>
+        <div class="e-row"><span class="e-k">T</span><div><strong>Time</strong><p>Any one of these — call an ambulance now and write down the time they were last completely normal.</p></div></div>
+        <p class="e-also">Also sudden: loss of balance, loss of vision in one or both eyes, the worst headache of their life, numbness down one side.</p>
+      </section>
+
+      <section class="e-numbers">
+        <div class="e-num"><span class="e-dig">108</span><span>Ambulance (most Indian states)</span></div>
+        <div class="e-num"><span class="e-dig">112</span><span>All emergencies, nationwide</span></div>
+      </section>
+
+      <section class="e-say">
+        <h4>Say this on the call</h4>
+        <p class="e-quote">“Possible stroke. Started at <span class="e-blank">______</span>. Face, arm and speech affected. Address: <span class="e-blank">____________________</span>.”</p>
+        <p class="e-why">Saying “possible stroke” is what makes the hospital get ready before you arrive.</p>
+      </section>
+
+      <section class="e-cols">
+        <div class="e-do">
+          <h4>Do</h4>
+          <ul>
+            <li>Write down the <strong>last time they were completely normal</strong>. This decides whether treatment is possible at all.</li>
+            <li>Lie them on their side, head slightly raised.</li>
+            <li>Bag every medicine they take, strips and all. Blood thinners change the treatment.</li>
+            <li>Ask for a hospital with a <strong>CT scanner and a stroke unit</strong>, even if it is further.</li>
+            <li>Send someone to the gate to flag the ambulance down.</li>
+          </ul>
+        </div>
+        <div class="e-dont">
+          <h4>Do not</h4>
+          <ul>
+            <li>Give water, food, or any tablet — <strong>including aspirin</strong>. The swallow may be gone, and one stroke in five is a bleed.</li>
+            <li>Let them walk it off or sleep it off.</li>
+            <li>Phone relatives or the family doctor first.</li>
+            <li>Drive to the nearest clinic. No scanner means no treatment.</li>
+            <li>Wait to see whether it passes. Improving symptoms are still a stroke.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="e-fill">
+        <h4>Fill this in now, before you need it</h4>
+        <div class="e-lines">
+          <p>Nearest hospital with a CT scanner and stroke unit: <span class="e-blank wide"></span></p>
+          <p>Its phone number: <span class="e-blank wide"></span></p>
+          <p>Our full address, as you would read it aloud: <span class="e-blank wide"></span></p>
+          <p>Their regular medicines: <span class="e-blank wide"></span></p>
+          <p>Known conditions and allergies: <span class="e-blank wide"></span></p>
+        </div>
+      </section>
+
+      <footer class="e-foot">
+        <p><strong>First Witness</strong> — educational material, not medical advice. Clinical content follows the FAST / FAST BEE public-education literature
+          (<a href="https://doi.org/10.1002/cns.71003" target="_blank" rel="noopener">doi:10.1002/cns.71003</a>)
+          and the prehospital-delay evidence cited in full on the Evidence tab. When in doubt, call.</p>
+      </footer>
+    </article>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <p>Built for NeuroQuest 2026. Delay factors, odds ratios and time windows are quoted from peer-reviewed sources listed on the Evidence tab; the minute costs charged in the scenario are a teaching model, described there in full.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
